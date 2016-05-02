@@ -209,6 +209,43 @@ Two changes have been made.  First, we added "name": "evolution" to the TRUST_RE
 ```
 There are several differences in the ANALYTE here.  The purpose is to record the total amount of time where the object’s center of mass is less than 0.5 away from its initial point.  In order to do so we set the predicate to "dt", the aggregator to "sum", and the condition to check whether the center of mass is less than a distance of 0.5 away from its initial position.
 
+*Adding constraint between objects*
+
+```json
+{
+     "output_directory": "minimal_relative_position",
+     "dt": 0.1,
+     "last_time": 10,
+     "root": [
+          {"type": "DATA",
+           "eta": 3.5},
+          {"type": "RIGID_STRUCTURE",
+           "position": [1, 1, 1],
+           "radius": 1,
+           "name": "object" },
+          {"type": "RIGID_STRUCTURE",
+           "position": [1, 1, 1],
+           "radius": 1,
+           "name": "object2" },
+          {"type": "BROWNIAN_FORCE",
+           "temperature": 300},
+          {"type": "RELATIVE_POSITION_CONSTRAINT",
+           "constraints": [
+             {"structure1": "object",
+              "offset1": [0,0,1],
+              "structure2": "object2",
+              "offset2": [0,0,1],
+              "distance": 5}
+            ]
+          },
+          {"type": "TRUST_REGION",
+           "name": "evolution"}
+     ]
+}
+```
+
+In this case we have created a second rigid structure and defined a relative position constraint between points embedded in the two objects ("offset1" and "offset2").
+
 **Predicates**
 
 This is a list of the predicates that are available.  A predicate is a function that when evaluated returns either a vector or scalar value, based on the current state of the simulation system.  Places that a predicate may be used include: within an ANALYTE as a "condition", as a "predicate", or within another predicate somewhere that a predicate may be used (see the definition of individual predicates, below).  For each predicate I describe what it does and give its syntax.  I use <description> notation to indicate what the predicate expects for a given term.
