@@ -321,6 +321,54 @@ Rather than manually creating a number of small RIGID_STRUCTUREs and correspondi
 
 The VOLUME_EXCLUSION_CONSTRAINT prevents interpenetration between rigid structures.
 
+*Measuring access to a target site*
+
+```json
+{
+     "output_directory": "minimal_flexible_linker",
+     "dt": 0.1,
+     "last_time": 10,
+     "root": [
+          {"type": "DATA",
+           "eta": 3.5},
+          {"type": "RIGID_STRUCTURE",
+           "position": [1, 1, 1],
+           "radius": 1,
+           "name": "object",
+           "kinematic": true
+          },
+          {"type": "RIGID_STRUCTURE",
+           "position": [3, 1, 1],
+           "radius": 1,
+           "name": "object2" },
+          {"type": "BROWNIAN_FORCE",
+           "temperature": 300},
+          {"type": "FLEXIBLE_LINKER",
+            "structure1": "object",
+            "offset1": [0,0,1],
+            "structure2": "object2",
+            "offset2": [0,0,1],
+            "links": 4,
+            "link_radius": 0.2,
+            "link_offset": [1.2,0,0]
+          },
+          {"type": "VOLUME_EXCLUSION_CONSTRAINT"},
+          {"type": "TRUST_REGION",
+           "name": "evolution"},
+          {"type": "ANALYTE",                                                                                                                                                                               
+           "predicate": {"type": "distance",                                                                                                                                                                
+                         "first": {"type": "rigid_structure_position",                                                                                                                                      
+                                   "name": "object2",                                                                                                                                                       
+                                   "offset": [1,0,0]},                                                                                                                                                      
+                         "second": {"type": "vector",                                                                                                                                                       
+                                    "vector": [4,1,1]}},                                                                                                                                                    
+           "aggregator": {"type": "average"}}
+     ]
+}
+```
+
+We have added '"kinematic": true' to the first object, which causes it not to move, and an analyte that records the average distance between a site embedded in object2 and the vector [4,1,1].
+
 **Predicates**
 
 This is a list of the predicates that are available.  A predicate is a function that when evaluated returns either a vector or scalar value, based on the current state of the simulation system.  Places that a predicate may be used include: within an ANALYTE as a "condition", as a "predicate", or within another predicate somewhere that a predicate may be used (see the definition of individual predicates, below).  For each predicate I describe what it does and give its syntax.  I use <description> notation to indicate what the predicate expects for a given term.
