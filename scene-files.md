@@ -224,7 +224,7 @@ There are several differences in the ANALYTE here.  The purpose is to record the
            "radius": 1,
            "name": "object" },
           {"type": "RIGID_STRUCTURE",
-           "position": [1, 1, 1],
+           "position": [3, 1, 1],
            "radius": 1,
            "name": "object2" },
           {"type": "BROWNIAN_FORCE",
@@ -245,6 +245,81 @@ There are several differences in the ANALYTE here.  The purpose is to record the
 ```
 
 In this case we have created a second rigid structure and defined a relative position constraint between points embedded in the two objects ("offset1" and "offset2").
+
+*Defining multi-link flexible linkers*
+
+```json
+{
+     "output_directory": "minimal_flexible_linker",
+     "dt": 0.1,
+     "last_time": 10,
+     "root": [
+          {"type": "DATA",
+           "eta": 3.5},
+          {"type": "RIGID_STRUCTURE",
+           "position": [1, 1, 1],
+           "radius": 1,
+           "name": "object" },
+          {"type": "RIGID_STRUCTURE",
+           "position": [3, 1, 1],
+           "radius": 1,
+           "name": "object2" },
+          {"type": "BROWNIAN_FORCE",
+           "temperature": 300},
+          {"type": "FLEXIBLE_LINKER",
+            "structure1": "object",
+            "offset1": [0,0,1],
+            "structure2": "object2",
+            "offset2": [0,0,1],
+            "links": 4,
+            "link_radius": 0.2,
+            "link_offset": [1.2,0,0]
+          },
+          {"type": "TRUST_REGION",
+           "name": "evolution"}
+     ]
+}
+```
+
+Rather than manually creating a number of small RIGID_STRUCTUREs and corresponding RELATIVE_POSITION_CONSTRAINTs, we use the higher-level construct FLEXIBLE_LINKER to automate this for us.  You will however notice that in the resulting simulation, the objects can pass through each other.  That brings us to...
+
+*Preventing interpenetration*
+
+```json
+{
+     "output_directory": "minimal_flexible_linker",
+     "dt": 0.1,
+     "last_time": 10,
+     "root": [
+          {"type": "DATA",
+           "eta": 3.5},
+          {"type": "RIGID_STRUCTURE",
+           "position": [1, 1, 1],
+           "radius": 1,
+           "name": "object" },
+          {"type": "RIGID_STRUCTURE",
+           "position": [3, 1, 1],
+           "radius": 1,
+           "name": "object2" },
+          {"type": "BROWNIAN_FORCE",
+           "temperature": 300},
+          {"type": "FLEXIBLE_LINKER",
+            "structure1": "object",
+            "offset1": [0,0,1],
+            "structure2": "object2",
+            "offset2": [0,0,1],
+            "links": 4,
+            "link_radius": 0.2,
+            "link_offset": [1.2,0,0]
+          },
+          {"type": "VOLUME_EXCLUSION_CONSTRAINT"},
+          {"type": "TRUST_REGION",
+           "name": "evolution"}
+     ]
+}
+```
+
+The VOLUME_EXCLUSION_CONSTRAINT prevents interpenetration between rigid structures.
 
 **Predicates**
 
