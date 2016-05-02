@@ -1,10 +1,10 @@
 The results of simulations can be viewed using the **viewer** program (in the bin directory).  The syntax for **viewer** is the same as that for **simulate**:
 
 ```
-./viewer < scene.json
+./viewer.sh < scene.json
 ```
 
-It takes as input the same scene file that was used to generate a simulation.  The viewer can be rotated by clicking and dragging with the mouse.  The scene can be dragged by ctrl+clicking and dragging, or dragging with the middle mouse button.  It can be zoomed by right-clicking and dragging.
+It takes as input the same scene file that was used to generate a simulation.  The viewer can be rotated by clicking and dragging with the mouse.  The scene can be dragged with the middle mouse button.  It can be zoomed by right-clicking and dragging.
 
 The following keys function as viewer commands:
 
