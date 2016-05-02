@@ -31,20 +31,20 @@ JSON syntax is built on pairs of quoted parameter names and values, separated by
 
 **Data**
 
-At present, the only type of data handled by the system is that of rigid structures.  A rigid structure is an object which cannot be deformed.  For simplicity, I presently only allow spheres (the set of all points equidistant from a single point) and capsules (the set of all points equidistant from a line segment).  A rigid structure's initial position, name and radius must be specified.  Optionally, a "collision_extent" parameter may be added; this causes the rigid structure to be a capsule with a line segment extending in the z direction.  A second optional parameter is the initial orientation of the object; by default this is set to the identity rotation.
+At present, the only type of data handled by the system is that of rigid structures.  A rigid structure is an object which cannot be deformed.  For simplicity, I presently only allow spheres (the set of all points equidistant from a single point) and capsules (the set of all points equidistant from a line segment).  A rigid structure's initial position, name and radius must be specified.  Optionally, a "capsule_extent" parameter may be added; this causes the rigid structure to be a capsule with a line segment extending in the z direction.  A second optional parameter is the initial orientation of the object; by default this is set to the identity rotation.
 
 ```json
 {"type": "RIGID_STRUCTURE",
  "position": [1,2,5],
  "radius": 1,
- "collision_extent": 1.5,
+ "capsule_extent": 1.5,
  "orientation": {
    "axis": [0,1,0],
    "angle": 90},
  "name": "first_object"}
 ```
 
-This defines an object named "first_object" whose center is initially placed at [1,2,5], whose initial orientation is a 90-degree rotation around the vector [0,1,0] (the positive y-axis), whose surface is defined by the set of all points a distance of 1 (the radius) away from a line segment of length 3 (1.5, the collision extent, on each side of [1,2,5], the center of mass).
+This defines an object named "first_object" whose center is initially placed at [1,2,5], whose initial orientation is a 90-degree rotation around the vector [0,1,0] (the positive y-axis), whose surface is defined by the set of all points a distance of 1 (the radius) away from a line segment of length 3 (1.5, the capsule extent, on each side of [1,2,5], the center of mass).
 
 **Forces**
 
