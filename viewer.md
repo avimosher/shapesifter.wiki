@@ -10,7 +10,7 @@ The following keys function as viewer commands:
 
 **+**
 
-Pressing "s" steps one frame forward.
+Pressing "+" steps one frame forward.
 
 **-**
 
