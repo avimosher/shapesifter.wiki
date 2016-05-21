@@ -26,7 +26,7 @@ The overall syntax is
      ]
 }
 ```
-JSON syntax is built on pairs of quoted parameter names and values, separated by a colon.  At the top level, there is a list of parameter names and their associated values.  One parameter is then the "root" that contains all of the optional parameters that define everything else in the scene (objects, forces, etc).
+JSON syntax is built on pairs of quoted parameter names and values, separated by a colon.  At the top level, there is a list of parameter names and their associated values.  One parameter is then the "root" that contains all of the optional parameters that define everything else in the scene (objects, forces, etc).  See [[Tutorial]] for examples.
 
 
 **Data**
