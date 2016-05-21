@@ -60,10 +60,8 @@ With "RIGID_STRUCTURE" we are creating a single object of type "RIGID_STRUCTURE"
           },
           {"type": "BROWNIAN_FORCE",
            "temperature": 300},
-          {"type": "TRUST_REGION",
-           "name": "evolution"},
+          {"type": "TRUST_REGION"},
           {"type": "ANALYTE",
-           "prerequisites": ["evolution"],
            "predicate": {
                     "type": "rigid_structure_position",
                     "name": "object",
@@ -73,7 +71,7 @@ With "RIGID_STRUCTURE" we are creating a single object of type "RIGID_STRUCTURE"
      ]
 }
 ```
-Two changes have been made.  First, we added "name": "evolution" to the TRUST_REGION block to make it identifiable.  Second, we added an ANALYTE block.  ANALYTEs are executed every time step (in fact, both TRUST_REGION and ANALYTE are simulation steps under the hood) and can record information about the system.  They have four fields.  The first, "prerequisites", specifies that they must be executed after all of the other named simulation steps have been updated (so, after the evolution has occurred for the step in this case).  "predicate" is the actual value that is observed.  There are many possible predicates (see below); in this case, we are observing a vector quantity, the position of a point within a rigid structure (in this case, the center of mass).  "aggregator" determines what we do with the observed value.  In this case, we are tracking the average of the predicate value over all time steps.  Finally, there is an optional argument "condition", not shown, which can take a predicate and causes the step to be recorded if and only if the predicate value is non-zero.
+Here we have added an ANALYTE block.  ANALYTEs are executed every time step (in fact, both TRUST_REGION and ANALYTE are simulation steps under the hood) and can record information about the system.  They have three fields.  "predicate" is the actual value that is observed.  There are many possible predicates (see below); in this case, we are observing a vector quantity, the position of a point within a rigid structure (in this case, the center of mass).  "aggregator" determines what we do with the observed value.  In this case, we are tracking the average of the predicate value over all time steps.  Finally, there is an optional argument "condition", not shown, which can take a predicate and causes the step to be recorded if and only if the predicate value is non-zero.
 
 ```json
 {
@@ -89,10 +87,8 @@ Two changes have been made.  First, we added "name": "evolution" to the TRUST_RE
            "name": "object" },
           {"type": "BROWNIAN_FORCE",
            "temperature": 300},
-          {"type": "TRUST_REGION",
-           "name": "evolution"},
+          {"type": "TRUST_REGION"},
           {"type": "ANALYTE",
-           "prerequisites": ["evolution"],
            "predicate": {"type": "dt"},
            "aggregator": {"type": "sum"},
            "condition": {"type": "less_than",
@@ -139,8 +135,7 @@ There are several differences in the ANALYTE here.  The purpose is to record the
               "distance": 5}
             ]
           },
-          {"type": "TRUST_REGION",
-           "name": "evolution"}
+          {"type": "TRUST_REGION"}
      ]
 }
 ```
@@ -176,8 +171,7 @@ In this case we have created a second rigid structure and defined a relative pos
             "link_radius": 0.2,
             "link_offset": [1.2,0,0]
           },
-          {"type": "TRUST_REGION",
-           "name": "evolution"}
+          {"type": "TRUST_REGION"}
      ]
 }
 ```
@@ -214,8 +208,7 @@ Rather than manually creating a number of small RIGID_STRUCTUREs and correspondi
             "link_offset": [1.2,0,0]
           },
           {"type": "VOLUME_EXCLUSION_CONSTRAINT"},
-          {"type": "TRUST_REGION",
-           "name": "evolution"}
+          {"type": "TRUST_REGION"}
      ]
 }
 ```
@@ -254,8 +247,7 @@ The VOLUME_EXCLUSION_CONSTRAINT prevents interpenetration between rigid structur
             "link_offset": [1.2,0,0]
           },
           {"type": "VOLUME_EXCLUSION_CONSTRAINT"},
-          {"type": "TRUST_REGION",
-           "name": "evolution"},
+          {"type": "TRUST_REGION"},
           {"type": "ANALYTE",                                                                                                                                                                               
            "predicate": {"type": "distance",                                                                                                                                                                
                          "first": {"type": "rigid_structure_position",                                                                                                                                      
