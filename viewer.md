@@ -16,6 +16,10 @@ Pressing "+" steps one frame forward.
 
 Pressing "-" steps one frame backwards.
 
+**g**
+
+Pressing "g" triggers a popup allowing you to go to a designated frame.
+
 **r**
 
 "r" resets the viewer to the first simulation frame.
