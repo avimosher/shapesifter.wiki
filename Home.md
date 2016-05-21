@@ -1,4 +1,4 @@
-The Shapesifter library is based around the concept of scene files, which define each simulation; see the [[scene files]] page for details.
+The Shapesifter library is based around the concept of scene files, which define each simulation; see the [[scene files]] and [[Tutorial]] pages for details.
 
 Scene files are processed by the [[simulate]] and [[viewer]] programs, found within the bin directory.  [[simulate]] performs the simulation and any analysis specified in the scene file, while [[viewer]] provides a three dimensional viewer of the simulation result, which can be used for debugging or visualization.
 
